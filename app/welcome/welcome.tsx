@@ -1,11 +1,24 @@
-import WatermarkedImage from "~/components/watermark";
+import { useRef, useState } from "react";
+import UploadImage from "~/components/UploadImage";
+import WatermarkedImage from "~/components/WatermarkedImage";
 
 export function Welcome() {
+  const [fileUrl, setFileUrl] = useState<string | null>(null)
   return (
-    <main className="flex items-center justify-center pt-16 pb-4">
+    console.log(`Dharma ganteng Welcome ${fileUrl}`),
+    <main className="flex flex-col items-center justify-center pt-16 pb-4">
+      {fileUrl && 
       <WatermarkedImage 
-        imageUrl="https://upload.wikimedia.org/wikipedia/commons/e/e7/Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg"
+        imageUrl={fileUrl}
         watermarkText="Sample Watermark"
+      />
+      }
+      <UploadImage 
+        onImageSelect={(file, previewUrl) => {
+          setFileUrl(previewUrl)
+          console.log("Selected file:", file);
+          console.log("Preview URL:", previewUrl);
+        }}
       />
     </main>
   );

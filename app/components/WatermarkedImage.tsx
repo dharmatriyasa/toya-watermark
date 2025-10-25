@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import { Button } from './ui/button';
 
 interface WatermarkedImageProps {
   imageUrl: string;
@@ -41,8 +42,28 @@ export default function WatermarkedImage({ imageUrl, watermarkText }: Watermarke
     img.src = imageUrl;
   }, [imageUrl, watermarkText]);
 
-  return <canvas
-    className='border border-neutral-600 max-w-full max-h-full'
-    ref={canvasRef}
-  />;
+  const downloadImage = () => {
+    if (!canvasRef.current) return;
+
+    const link = document.createElement("a");
+    link.download = "canvas-image.png";
+    link.href = canvasRef.current.toDataURL("image/png");
+    link.click();
+  };
+
+  return (
+    console.log(`Dharma ganteng ${imageUrl}`),
+    <div className='flex flex-col'>
+      <canvas
+        className='border border-neutral-600 max-w-full max-h-full'
+        ref={canvasRef}
+      />
+      <div className='pt-8'></div>
+      <Button 
+        onClick={downloadImage}
+      >
+        Download
+      </Button>
+    </div>
+  )
 };
