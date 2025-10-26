@@ -1,13 +1,16 @@
-import { useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { Button } from './ui/button';
 
 interface UploadImageProps {
+  className: string | undefined;
   onImageSelect: (file: File, previewUrl: string) => void; 
 }
 
-export default function UploadImage({ onImageSelect }: UploadImageProps) {
-  const [image, setImage] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+export default function UploadImage({ className, onImageSelect }: UploadImageProps) {
+  const [_, setImage] = useState<File | null>(null);
+  const [__, setPreview] = useState<string | null>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0]
@@ -26,14 +29,22 @@ export default function UploadImage({ onImageSelect }: UploadImageProps) {
     onImageSelect(selectedFile, previewUrl)
   }
 
+  const handleButtonClick = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
-    <div>
+    <div className={className}>
       <input 
+        ref={fileInputRef}
         type="file" 
         accept='image/*'
         onChange={handleImageChange}
+        className='hidden'
       />
-      <Button title='Upload'></Button>
+      <Button className={className} onClick={handleButtonClick}>
+        Upload
+      </Button>
     </div>
   )
 }

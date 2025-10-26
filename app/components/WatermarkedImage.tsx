@@ -2,12 +2,13 @@ import { useRef, useEffect } from 'react';
 import { Button } from './ui/button';
 
 interface WatermarkedImageProps {
+  globalCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   imageUrl: string;
   watermarkText: string;
 }
 
-export default function WatermarkedImage({ imageUrl, watermarkText }: WatermarkedImageProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+export default function WatermarkedImage({ globalCanvasRef, imageUrl, watermarkText }: WatermarkedImageProps) {
+  const canvasRef = globalCanvasRef;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -20,8 +21,8 @@ export default function WatermarkedImage({ imageUrl, watermarkText }: Watermarke
     img.crossOrigin = 'anonymous';
     
     img.onload = () => {
-      canvas.width = img.width / 2;
-      canvas.height = img.height / 2;
+      canvas.width = img.width;
+      canvas.height = img.height;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -42,28 +43,12 @@ export default function WatermarkedImage({ imageUrl, watermarkText }: Watermarke
     img.src = imageUrl;
   }, [imageUrl, watermarkText]);
 
-  const downloadImage = () => {
-    if (!canvasRef.current) return;
-
-    const link = document.createElement("a");
-    link.download = "canvas-image.png";
-    link.href = canvasRef.current.toDataURL("image/png");
-    link.click();
-  };
-
   return (
-    console.log(`Dharma ganteng ${imageUrl}`),
-    <div className='flex flex-col'>
+    <div className='flex justify-center items-center h-[75vh] border border-neutral-600 rounded-lg w-3xl'>
       <canvas
-        className='border border-neutral-600 max-w-full max-h-full'
+        className='max-w-full max-h-full'
         ref={canvasRef}
       />
-      <div className='pt-8'></div>
-      <Button 
-        onClick={downloadImage}
-      >
-        Download
-      </Button>
     </div>
   )
 };
