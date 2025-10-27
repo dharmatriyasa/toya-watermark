@@ -12,6 +12,7 @@ export default function InputTextWatermark({ className, onTextSubmitted }: Input
 
   const handleClick = () => {
     const value = inputText.current?.value ?? "";
+    if (value.trim() === "") return;
     onTextSubmitted(value);
   };
   return (

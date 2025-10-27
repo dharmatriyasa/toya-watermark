@@ -44,7 +44,7 @@ export default function WatermarkedImage({ globalCanvasRef, imageUrl, watermarkT
   }, [imageUrl, watermarkText]);
 
   return (
-    <div className='flex justify-center items-center h-[75vh] border border-neutral-600 rounded-lg w-3xl'>
+    <div className='flex justify-center items-center h-[75vh] border border-gray-200 rounded-lg w-3xl'>
       <canvas
         className='max-w-full max-h-full'
         ref={canvasRef}

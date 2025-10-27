@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import InputTextWatermark from "~/components/InputTextWatermark";
+import Navbar from "~/components/Navbar";
 import PlaceholderWatermark from "~/components/PlaceholderWatermark";
 import { Button } from "~/components/ui/button";
 import UploadImage from "~/components/UploadImage";
@@ -20,39 +21,42 @@ export function Welcome() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-center pt-16 pb-4">
-      {!fileUrl && 
-      <PlaceholderWatermark />
-      }
-      {fileUrl && 
-      <WatermarkedImage 
-        globalCanvasRef={canvasRef}
-        imageUrl={fileUrl}
-        watermarkText={textWatermark ?? "Sample Watermark"}
-      />
-      }
-      <div className="py-4"></div>
-      <InputTextWatermark 
-        className="w-3xl flex flex-row justify-center items-center"
-        onTextSubmitted={(text) => {
-          setTextWatermark(text)
-        }}
-      />
-      <div className="py-4"></div>
-      <div className="w-3xl flex flex-row justify-center items-center">
-        <Button
-          className="flex-1"
-          onClick={downloadImage}
-        >
-          Download
-        </Button>
-        <div className="px-4"></div>
-        <UploadImage
-          className="flex flex-1"
-          onImageSelect={(_, previewUrl) => {
-            setFileUrl(previewUrl)
+    <main className="flex flex-col">
+      <Navbar className="px-48"/>
+      <div className="flex flex-col items-center justify-center pt-8 pb-4">
+        {!fileUrl && 
+        <PlaceholderWatermark />
+        }
+        {fileUrl && 
+        <WatermarkedImage 
+          globalCanvasRef={canvasRef}
+          imageUrl={fileUrl}
+          watermarkText={textWatermark ?? "Sample Watermark"}
+        />
+        }
+        <div className="py-2"></div>
+        <InputTextWatermark 
+          className="w-3xl flex flex-row justify-center items-center"
+          onTextSubmitted={(text) => {
+            setTextWatermark(text)
           }}
         />
+        <div className="py-2"></div>
+        <div className="w-3xl flex flex-row justify-center items-center">
+          <Button
+            className="flex-1"
+            onClick={downloadImage}
+          >
+            Download
+          </Button>
+          <div className="px-4"></div>
+          <UploadImage
+            className="flex flex-1"
+            onImageSelect={(_, previewUrl) => {
+              setFileUrl(previewUrl)
+            }}
+          />
+        </div>
       </div>
     </main>
   );
