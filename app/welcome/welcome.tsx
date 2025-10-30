@@ -25,7 +25,11 @@ export function Welcome() {
       <Navbar className="px-48"/>
       <div className="flex flex-col items-center justify-center pt-8 pb-4">
         {!fileUrl && 
-        <PlaceholderWatermark />
+        <PlaceholderWatermark 
+          onImageSelect={(_, previewUrl) => {
+            setFileUrl(previewUrl)
+          }}
+        />
         }
         {fileUrl && 
         <WatermarkedImage 
