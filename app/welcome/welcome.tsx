@@ -8,17 +8,47 @@ import WatermarkedImage from "~/components/WatermarkedImage";
 
 export function Welcome() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileNameRef = useRef<string>("");
   const [fileUrl, setFileUrl] = useState<string | null>(null)
   const [textWatermark, setTextWatermark] = useState<string | null>(null)
 
   const downloadImage = () => {
     if (!canvasRef.current) return;
 
+    const [downloadedFileName, mimeType] = generateDownloadFileNameAndMimeType(fileNameRef.current);
+
     const link = document.createElement("a");
-    link.download = "canvas-image.png";
-    link.href = canvasRef.current.toDataURL("image/png");
+    link.download = downloadedFileName;
+    link.href = canvasRef.current.toDataURL(mimeType);
     link.click();
   };
+
+  const generateDownloadFileNameAndMimeType = (originalName: string): [string, string] => {
+    const sanitizedName = originalName.replace(/[<>:"/\\|?*]/g, '');
+    const lastDotIndex = sanitizedName.lastIndexOf('.');
+
+    if (lastDotIndex === -1) {
+      return [`${sanitizedName}-watermarked`, "image/png"];
+    }
+    
+    const nameWithoutExt = sanitizedName.substring(0, lastDotIndex);
+    const extension = sanitizedName.substring(lastDotIndex);
+
+    const dataUrl = generateMimeType(extension);
+
+    return [`${nameWithoutExt}-watermarked${extension}`, dataUrl];
+  }
+
+  const generateMimeType = (extension: string): string => {
+    const mimeTypeMap: Record<string, string> = {
+      '.png': 'image/png',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.webp': 'image/webp'
+    };
+
+    return mimeTypeMap[extension.toLowerCase()] || 'image/png';
+  }
 
   return (
     <main className="flex flex-col">
@@ -26,8 +56,9 @@ export function Welcome() {
       <div className="flex flex-col items-center justify-center pt-8 pb-4">
         {!fileUrl && 
         <PlaceholderWatermark 
-          onImageSelect={(_, previewUrl) => {
+          onImageSelect={(file, previewUrl) => {
             setFileUrl(previewUrl)
+            fileNameRef.current = file.name;
           }}
         />
         }
@@ -56,8 +87,9 @@ export function Welcome() {
           <div className="px-4"></div>
           <UploadImage
             className="flex flex-1"
-            onImageSelect={(_, previewUrl) => {
+            onImageSelect={(file, previewUrl) => {
               setFileUrl(previewUrl)
+              fileNameRef.current = file.name;
             }}
           />
         </div>
