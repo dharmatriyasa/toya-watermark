@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import InputTextWatermark from "~/components/InputTextWatermark";
 import Navbar from "~/components/Navbar";
 import PlaceholderWatermark from "~/components/PlaceholderWatermark";
+import RoundedCard from "~/components/RoundedCard";
 import { Button } from "~/components/ui/button";
 import UploadImage from "~/components/UploadImage";
 import WatermarkedImage from "~/components/WatermarkedImage";
@@ -91,6 +92,32 @@ export function Welcome() {
               setFileUrl(previewUrl)
               fileNameRef.current = file.name;
             }}
+          />
+        </div>
+      </div>
+      <div className="flex flex-col justify-center items-center h-screen">
+        <div className="flex flex-col justify-center items-center mx-72">
+          <h1 className="text-2xl font-bold">Toya</h1>
+          <div className="my-4"></div>
+          <p className="text-lg text-center italic">
+            Toya is a easy, fast, and secure platform for watermarking your images. You can mark your ID, driver license, and more. The watermarking process happens entirely in your browser for maximum privacy and security. We don't save any uploaded images - we respect your privacy.
+          </p>
+        </div>
+        <div className="py-8"></div>
+        <div className="flex flex-row justify-center items-center mx-32 text-center">
+          <RoundedCard 
+            title="1. Easy"
+            description="Upload your image, add your text, and download instantly."
+          />
+          <div className="mx-4"></div>
+          <RoundedCard 
+            title="2. Fast"
+            description="Lightning-fast processing with no delays or waiting."
+          />
+          <div className="mx-4"></div>
+          <RoundedCard 
+            title="3. Secure"
+            description="All processing happens locally in your browser. We never see your images."
           />
         </div>
       </div>
