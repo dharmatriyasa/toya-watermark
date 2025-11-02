@@ -20,6 +20,7 @@ export default function InputTextWatermark({ className, onTextSubmitted }: Input
       <Input 
         ref={inputText}
         type="text"
+        placeholder="Input your mark here..."
       />
       <div className="px-4"></div>
       <Button onClick={handleClick}>

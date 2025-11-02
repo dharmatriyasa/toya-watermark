@@ -9,7 +9,6 @@ import WatermarkedImage from "~/components/WatermarkedImage";
 
 export function Welcome() {
   return (
-    console.log("Welcome"),
     <main className="flex flex-col">
       <Navbar className="px-48"/>
       <WatermarkSection />
@@ -109,7 +108,6 @@ function WatermarkSection() {
   };
 
   return (
-    console.log("WatermarkSection"),
     <div className="flex flex-col items-center justify-center pt-8 pb-4">
       {!fileUrl && (
         <PlaceholderWatermark onImageSelect={handleImageSelect} />
