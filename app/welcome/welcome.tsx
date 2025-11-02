@@ -95,7 +95,7 @@ export function Welcome() {
           />
         </div>
       </div>
-      <div className="flex flex-col justify-center items-center h-screen">
+      <div id="about" className="flex flex-col justify-center items-center h-screen">
         <div className="flex flex-col justify-center items-center mx-72">
           <h1 className="text-2xl font-bold">Toya</h1>
           <div className="my-4"></div>
@@ -121,6 +121,19 @@ export function Welcome() {
           />
         </div>
       </div>
+      <footer id="contact" className="h-[20vh] flex flex-col justify-center items-center bg-neutral-900">
+        <h1 className="text-white font-bold italic">toya watermark</h1>
+        <div className="my-1"></div>
+        <div className="flex flex-row justify-center items-center">
+          <a href="https://x.com/_beautifulcode" className="text-white italic text-sm">x</a>
+          <div className="mx-2"></div>
+          <a href="https://www.tiktok.com/@beautifulcode_" className="text-white italic text-sm">tiktok</a>
+          <div className="mx-2"></div>
+          <a href="github.com" className="text-white italic text-sm">github</a>
+        </div>
+        <div className="my-2"></div>
+        <p className="text-white italic text-xs">© 2025 Toya. All rights reserved.</p>
+      </footer>
     </main>
   );
 }
