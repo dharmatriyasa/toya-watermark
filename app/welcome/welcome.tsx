@@ -47,7 +47,7 @@ export function Welcome() {
           <div className="mx-2"></div>
           <a href="https://www.tiktok.com/@beautifulcode_" className="text-white italic text-sm">tiktok</a>
           <div className="mx-2"></div>
-          <a href="github.com" className="text-white italic text-sm">github</a>
+          <a href="https://github.com/dharmatriyasa/toya-watermark" className="text-white italic text-sm">github</a>
         </div>
         <div className="my-2"></div>
         <p className="text-white italic text-xs">© 2025 Toya. All rights reserved.</p>
