@@ -18,7 +18,7 @@ export default function PlaceholderWatermark({ onImageSelect }: PlaceholderWater
     
   return (
     <div 
-      className='flex justify-center items-center h-[75vh] border border-gray-200 shadow-sm rounded-lg w-3xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors'
+      className='md:w-3xl w-[80vw] flex justify-center items-center h-[75vh] border border-gray-200 shadow-sm rounded-lg cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors'
       onClick={triggerFileSelect}
     >
       <input 
